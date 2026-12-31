@@ -41,14 +41,6 @@ Organizations routinely have critical knowledge locked in static PDF files that 
  ┃ ┗ 📜 main_app.py
  ┣ 📂 data
  ┃ ┗ 📂 pdfs
- ┃   ┣ 📜 1_2022 Annual Report.pdf
- ┃   ┣ 📜 2_Comet Tales.pdf
- ┃   ┣ 📜 3_Edwin Hubble - The Surveyor of the Universe.pdf
- ┃   ┣ 📜 4_EE Barnard and His Dark Nebula.pdf
- ┃   ┣ 📜 5_Galileo - the First Optical Astronomer.pdf
- ┃   ┣ 📜 6_Observing NGC5139 - Omega Centauri.pdf
- ┃   ┣ 📜 7_Star Hopping.pdf
- ┃   ┗ 📜 8_The Ferret of Comets.pdf
  ┣ 📂 generation
  ┃ ┣ 📜 __init__.py
  ┃ ┗ 📜 generate_answer.py
@@ -98,7 +90,7 @@ cp .env.example keys.env
 
 4️⃣ **Add PDFs and Build the Indexes**
 <pre>
-# Place your PDF files in data/pdfs/, then run:
+# The PDFs I used are not included. Place your own in data/pdfs/, then run:
 python pipeline_runner.py
 </pre>
 
