@@ -124,4 +124,4 @@ curl -X POST "http://127.0.0.1:8000/ask" \
  - **API operability:** FastAPI service accepts arbitrary natural-language questions and returns JSON-formatted answers; Swagger UI available for interactive testing without a client.
 
 ## 📝 License
-This project is shared for portfolio purposes only and may not be used for commercial purposes without permission.
+This project is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use needs my permission.
