@@ -1,4 +1,5 @@
 import os
+import re
 from typing import List, Tuple
 
 from langchain_core.documents import Document
@@ -53,7 +54,7 @@ def search_bm25(
     """
     idx = windex.open_dir(index_dir)
     qp = MultifieldParser(["content"], schema=idx.schema, group=OrGroup)
-    q = qp.parse(query)
+    q = qp.parse(re.sub(r"[^\w\s.]", " ", query))
     docs = []
     with idx.searcher() as s:
         results = s.search(q, limit=top_k)

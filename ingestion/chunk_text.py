@@ -26,8 +26,8 @@ def split_with_metadata(
 def split_parent_child(
     pages: list[dict],
     source: str,
-    child_tokens: int = 220,
-    overlap_tokens: int = 40,
+    child_chars: int = 220,
+    overlap_chars: int = 40,
 ) -> list[Document]:
     """Split page-level text into child chunks with hierarchical metadata.
 
@@ -38,8 +38,8 @@ def split_parent_child(
     - source:    original filename
     """
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=child_tokens,
-        chunk_overlap=overlap_tokens,
+        chunk_size=child_chars,
+        chunk_overlap=overlap_chars,
         separators=["\n\n", "\n", ".", " ", ""],
     )
     docs: list[Document] = []

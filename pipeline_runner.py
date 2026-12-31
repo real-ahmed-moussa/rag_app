@@ -31,7 +31,7 @@ def run_pipeline():
     all_child_docs = []
     for filename, pages in pdf_pages.items():
         child_docs = split_parent_child(
-            pages, source=filename, child_tokens=220, overlap_tokens=40
+            pages, source=filename, child_chars=220, overlap_chars=40
         )
         all_child_docs.extend(child_docs)
 
