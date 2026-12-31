@@ -16,7 +16,7 @@ Organizations routinely have critical knowledge locked in static PDF files that 
 ✅ **Hybrid Retrieval:** Combines BM25 lexical search (Whoosh) and dense semantic search (FAISS) to handle both exact keyword matches and conceptual similarity queries.  
 ✅ **Multi-Query Expansion + HyDE:** Rewrites each question into 3 paraphrases and a hypothetical answer, then retrieves across all 5 query variants to close vocabulary gaps between questions and documents.  
 ✅ **Reciprocal Rank Fusion:** Merges results from all retrieval lists by rank rather than raw score, eliminating calibration problems when combining BM25 and cosine similarity outputs.  
-✅ **Grounded Generation:** Feeds only the top-5 fused passages to GPT-4o-mini, constraining the response to actual document content and eliminating hallucination.  
+✅ **Grounded Generation:** Feeds only the top-5 fused passages to GPT-6 Luna, constraining the response to actual document content and eliminating hallucination.  
 ✅ **FastAPI Service:** Exposes a `/ask` POST endpoint with Swagger UI and ReDoc docs; accepts any question and returns a JSON-formatted grounded answer.  
 
 ## ⚙️ Tech Stack
@@ -24,7 +24,7 @@ Organizations routinely have critical knowledge locked in static PDF files that 
 | ------------------------------- | ----------------------------------------------------------------- |
 | `Python`                        | Core language for all pipeline and API components                 |
 | `FastAPI` + `Uvicorn`           | Web framework exposing the `/ask` question-answering endpoint     |
-| `OpenAI API` (GPT-4o-mini)      | LLM for multi-query rewriting, HyDE generation, and final answer |
+| `OpenAI API` (GPT-6 Luna)      | LLM for multi-query rewriting, HyDE generation, and final answer |
 | `OpenAI Embeddings` (text-embedding-3-small) | Dense vector embeddings for semantic FAISS indexing  |
 | `FAISS`                         | Dense vector index for semantic similarity retrieval              |
 | `Whoosh`                        | BM25 lexical index for keyword-based retrieval                    |
@@ -127,7 +127,7 @@ curl -X POST "http://127.0.0.1:8000/ask" \
 ## 📊 Results
  - **Task:** Document question-answering over a corpus of 8 astronomy and financial PDF documents via a REST API.
  - **Hybrid retrieval coverage:** BM25 and FAISS each search 60 candidate chunks per query variant; RRF fusion across 5 query formulations (3 paraphrases + 1 HyDE + original) produces a final top-5 context window.
- - **Hallucination control:** Grounded-generation prompt restricts GPT-4o-mini to retrieved passages only; the model returns an explicit "I don't have that information" when the answer is absent from the indexed documents.
+ - **Hallucination control:** Grounded-generation prompt restricts GPT-6 Luna to retrieved passages only; the model returns an explicit "I don't have that information" when the answer is absent from the indexed documents.
  - **Pipeline automation:** A single `python pipeline_runner.py` command executes all 6 ingestion stages and produces ready-to-serve FAISS and BM25 indexes with no manual steps.
  - **API operability:** FastAPI service accepts arbitrary natural-language questions and returns JSON-formatted answers; Swagger UI available for interactive testing without a client.
 

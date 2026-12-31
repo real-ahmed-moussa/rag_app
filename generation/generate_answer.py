@@ -30,7 +30,7 @@ def generate_answer(
     query: str,
     persist_path: str = VECTORSTORE_DIR,
     k: int = 5,
-    model: str = "gpt-4o-mini",
+    model: str = "gpt-6-luna",
 ) -> str:
     """Retrieve relevant passages and generate a grounded answer via OpenAI.
 
@@ -51,8 +51,9 @@ def generate_answer(
             },
             {"role": "user", "content": _build_prompt(query, retrieved_docs)},
         ],
+        reasoning_effort="none",
         temperature=0.2,
-        max_tokens=500,
+        max_completion_tokens=500,
     )
     return response.choices[0].message.content
 

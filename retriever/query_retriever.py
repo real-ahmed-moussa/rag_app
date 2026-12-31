@@ -61,7 +61,7 @@ def _generate_rewrites_openai(
     client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
     paraphrase_resp = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         messages=[
             {"role": "system", "content": "You rewrite search queries into diverse paraphrases."},
             {
@@ -69,8 +69,9 @@ def _generate_rewrites_openai(
                 "content": f"Rewrite the following search query into {n} different short variants, one per line:\n\n{query}",
             },
         ],
+        reasoning_effort="none",
         temperature=0.2,
-        max_tokens=150,
+        max_completion_tokens=150,
     )
     rewrites = [
         ln.strip("- ").strip()
@@ -81,7 +82,7 @@ def _generate_rewrites_openai(
 
     if hyde:
         hyde_resp = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gpt-6-luna",
             messages=[
                 {
                     "role": "system",
@@ -89,8 +90,9 @@ def _generate_rewrites_openai(
                 },
                 {"role": "user", "content": query},
             ],
+            reasoning_effort="none",
             temperature=0.2,
-            max_tokens=120,
+            max_completion_tokens=120,
         )
         rewrites.append(hyde_resp.choices[0].message.content.strip())
 
