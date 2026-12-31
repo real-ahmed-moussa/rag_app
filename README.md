@@ -16,7 +16,7 @@ Organizations routinely have critical knowledge locked in static PDF files that 
 ✅ **Hybrid Retrieval:** Combines BM25 lexical search (Whoosh) and dense semantic search (FAISS) to handle both exact keyword matches and conceptual similarity queries.  
 ✅ **Multi-Query Expansion + HyDE:** Rewrites each question into 3 paraphrases and a hypothetical answer, then retrieves across all 5 query variants to close vocabulary gaps between questions and documents.  
 ✅ **Reciprocal Rank Fusion:** Merges results from all retrieval lists by rank rather than raw score, eliminating calibration problems when combining BM25 and cosine similarity outputs.  
-✅ **Grounded Generation:** Feeds only the top-5 fused passages to GPT-6 Luna, constraining the response to actual document content and eliminating hallucination.  
+✅ **Grounded Generation:** Feeds only the top-5 fused passages to GPT-6 Luna, constraining the response to actual document content and reducing hallucination.  
 ✅ **FastAPI Service:** Exposes a `/ask` POST endpoint with Swagger UI and ReDoc docs; accepts any question and returns a JSON-formatted grounded answer.  
 
 ## ⚙️ Tech Stack
@@ -84,8 +84,8 @@ pip install -r requirements.txt
 
 3️⃣ **Configure Your OpenAI API Key**
 <pre>
-cp .env.example keys.env
-# Edit keys.env and set: OPENAI_API_KEY=sk-...
+cp .env.example .env
+# Edit .env and set: OPENAI_API_KEY=sk-...
 </pre>
 
 4️⃣ **Add PDFs and Build the Indexes**
